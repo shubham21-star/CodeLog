@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CODELOG</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand-mark">&lt;/&gt;</div>
+      <div>
+        <h1>CODELOG</h1>
+        <p>Your coding journey, recorded.</p>
+      </div>
+      <span class="version">0.1.0</span>
+    </header>
+
+    <section class="page-card">
+      <div class="eyebrow">ACTIVE TAB</div>
+      <div id="pageTitle" class="page-title">Checking current tab…</div>
+      <div id="pageUrl" class="page-url"></div>
+    </section>
+
+    <section class="capture-section">
+      <div class="section-heading">
+        <h2>Capture solution</h2>
+        <span id="captureStatus" class="status">Not captured</span>
+      </div>
+
+      <label for="problemName">Problem name</label>
+      <input id="problemName" type="text" placeholder="e.g. Two Sum">
+
+      <div class="two-columns">
+        <div>
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="java">Java</option>
+            <option value="cpp">C++</option>
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="sql">SQL</option>
+            <option value="c">C</option>
+            <option value="csharp">C#</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="platform">Platform</label>
+          <select id="platform">
+            <option value="auto">Detect from URL</option>
+            <option value="leetcode">LeetCode</option>
+            <option value="codeforces">Codeforces</option>
+            <option value="codechef">CodeChef</option>
+            <option value="hackerrank">HackerRank</option>
+            <option value="hackerearth">HackerEarth</option>
+            <option value="other">Other / Compiler</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="captureButton" class="button button-primary">Capture code from page</button>
+
+      <label for="solutionCode">Solution code</label>
+      <textarea id="solutionCode" spellcheck="false" placeholder="Capture code from the active page, or paste your solution here…"></textarea>
+
+      <div class="actions">
+        <button id="saveDraftButton" class="button button-secondary">Save local draft</button>
+        <button id="clearButton" class="button button-quiet">Clear</button>
+      </div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="settings-card">
+      <div class="settings-copy">
+        <strong>Automatic detection</strong>
+        <span>Watch supported pages for a result after Submit.</span>
+      </div>
+      <label class="switch">
+        <input id="autoCapture" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </section>
+    <section class="settings-card">
+      <div class="settings-copy"><strong>Ask before GitHub upload</strong><span>Accepted solutions stay local until you choose Yes.</span></div>
+      <label class="switch"><input id="uploadConfirmation" type="checkbox"><span class="slider"></span></label>
+    </section>
+    <section class="github-card">
+      <div class="section-heading"><h2>GitHub</h2><span id="githubStatus" class="status">Not connected</span></div>
+      <label for="githubOwner">Account / organization</label><input id="githubOwner" type="text" placeholder="your-account">
+      <label for="githubRepo">Solutions repository</label><input id="githubRepo" type="text" placeholder="CODELOG-SOLUTIONS">
+      <label for="githubToken">Fine-grained access token</label><input id="githubToken" type="password" autocomplete="off" placeholder="Token stays in extension storage">
+      <button id="saveGithub" class="button button-secondary">Save GitHub connection</button>
+      <p class="security-note">Use a fine-grained token limited to CODELOG-SOLUTIONS with Contents: Read and write. Extension storage is local, not encrypted; anyone with access to this browser profile can retrieve it.</p>
+    </section>
+    <section class="github-card"><div class="section-heading"><h2>Recent solutions</h2></div><div id="recentList" class="recent-list">No captured solutions yet.</div></section>
+    <footer>
+      Stage 1 · Local capture only · GitHub sync comes in Stage 2
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

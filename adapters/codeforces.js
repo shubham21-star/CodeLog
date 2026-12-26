@@ -1,0 +1,1 @@
+(function () { window.CODELOG.adapters = window.CODELOG.adapters || {}; window.CODELOG.adapters.codeforces = { metadata() { const c = window.CODELOG; return { problemName: c.text([".problem-statement .title", ".problemindexholder .title", "h1"]) || document.title, statement: c.text([".problem-statement"]), code: c.code(), language: c.language(c.code()) }; } }; })();

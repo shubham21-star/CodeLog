@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "CODELOG",
+  "version": "0.1.0",
+  "description": "Capture coding solutions and prepare them for GitHub.",
+  "permissions": ["activeTab", "scripting", "storage", "notifications"],
+  "host_permissions": [
+    "https://leetcode.com/*", "https://*.leetcode.com/*",
+    "https://hackerrank.com/*", "https://*.hackerrank.com/*",
+    "https://codechef.com/*", "https://*.codechef.com/*",
+    "https://codeforces.com/*", "https://*.codeforces.com/*",
+    "https://hackerearth.com/*", "https://*.hackerearth.com/*",
+    "https://api.github.com/*"
+  ],
+  "content_scripts": [{
+    "matches": [
+      "https://leetcode.com/*", "https://*.leetcode.com/*",
+      "https://hackerrank.com/*", "https://*.hackerrank.com/*",
+      "https://codechef.com/*", "https://*.codechef.com/*",
+      "https://codeforces.com/*", "https://*.codeforces.com/*",
+      "https://hackerearth.com/*", "https://*.hackerearth.com/*"
+    ],
+    "js": ["adapters/common.js", "adapters/leetcode.js", "adapters/hackerrank.js", "adapters/codechef.js", "adapters/codeforces.js", "adapters/hackerearth.js", "content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_title": "CODELOG",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

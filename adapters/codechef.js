@@ -1,0 +1,1 @@
+(function () { window.CODELOG.adapters = window.CODELOG.adapters || {}; window.CODELOG.adapters.codechef = { metadata() { const c = window.CODELOG; return { problemName: c.text(["h1", "[data-testid*=problem-title]"]) || document.title, statement: c.text([".problem-statement", "[class*=problem-statement]", "article"]), code: c.code(), language: c.language(c.code()) }; } }; })();
